@@ -41,6 +41,8 @@ const data = (koorData?.data as unknown as KoorData) || {
     body: "",
   },
 };
+// Zie de sectie Onze Zangers hieronder.
+const TOON_ZANGERS = false;
 ---
 
 <BaseLayout
@@ -138,7 +140,10 @@ const data = (koorData?.data as unknown as KoorData) || {
     </div>
   </Section>
 
-  <!-- Singers by Part Section -->
+  {/* Onze Zangers staat uit tot de foto's en namen er zijn: er stonden nog
+      plaatshouders live ("Namen eerste tenoren...", grijze vlakken "Foto
+      Wissekerke"). Zet TOON_ZANGERS bovenin op true als ze zijn ingevuld. */}
+  {TOON_ZANGERS && (
   <Section background="gray" padding="large">
     <div class="max-w-6xl mx-auto">
       <SectionHeader title="Onze Zangers" subtitle="Verdeeld per partij" />
@@ -233,6 +238,7 @@ const data = (koorData?.data as unknown as KoorData) || {
       </div>
     </div>
   </Section>
+  )}
 
   <!-- CTA Section -->
   <Section background="gray" padding="large">
@@ -245,7 +251,7 @@ const data = (koorData?.data as unknown as KoorData) || {
       </p>
       <a
         href="/contact"
-        class="inline-block bg-primary hover:bg-primary-600 text-white font-bold px-10 py-5 rounded-xl text-lg transition-all transform hover:scale-105 shadow-lg"
+        class="inline-block bg-primary hover:bg-primary-600 text-white font-bold px-6 sm:px-10 py-5 rounded-xl text-lg transition-all transform hover:scale-105 shadow-lg whitespace-nowrap"
       >
         Neem contact op
       </a>

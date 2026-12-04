@@ -31,8 +31,10 @@ const navigation = headerData.navigation || [];
         />
       </a>
 
-      <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center space-x-8">
+      <!-- Desktop Navigation: pas vanaf xl (1280). Acht items en de knop zijn
+           samen zo'n 1050 px breed; op 768 en 1024 vielen Contact, Ledenportaal
+           en Boek ons buiten beeld. Daaronder de menuknop. -->
+      <div class="hidden xl:flex items-center space-x-8">
         {navigation.map((item: any) => (
           item.submenu ? (
             <div class="relative group">
@@ -72,7 +74,7 @@ const navigation = headerData.navigation || [];
       <!-- Mobile Menu Button -->
       <button 
         id="mobile-menu-button"
-        class="md:hidden p-2 rounded-lg transition-colors"
+        class="xl:hidden p-2 rounded-lg transition-colors"
         aria-label="Toggle menu"
       >
         <svg class="w-6 h-6 menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -85,7 +87,7 @@ const navigation = headerData.navigation || [];
   <!-- Mobile Menu -->
   <div 
     id="mobile-menu" 
-    class="md:hidden hidden mobile-menu-bg"
+    class="xl:hidden hidden mobile-menu-bg"
   >
     <div class="px-4 pt-2 pb-6 space-y-3">
       {navigation.map((item: any, index: number) => (
@@ -125,9 +127,15 @@ const navigation = headerData.navigation || [];
 </header>
 
 <style>
-  /* Initial state - transparent with white text */
+  /* Initial state - transparent with white text. Een zacht donker verloop
+     erachter, zodat de witte links ook op een lichte foto leesbaar blijven
+     (op /combo staan ze op lichte bakstenen). */
   #main-header {
     background-color: transparent;
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
+  }
+  #main-header.scrolled {
+    background-image: none;
   }
   
   .nav-link {
