@@ -30,8 +30,8 @@ geschiedenis:
     arrangementen brengen we een levendig en sfeervol repertoire in diverse
     talen: Engels, Frans, Russisch, Spaans en Zweeds."
   koor2: Door de jaren heen hebben we een eigen, herkenbare stijl ontwikkeld die
-    we met trots presenteren op podia in binnen- en buitenland én op onze vier
-    Cd's.
+    we met trots presenteren op podia in binnen- en buitenland én op onze vijf
+    CD's.
   oprichtingTitle: De oprichting in 1999
   dirigentInfo: Sinds 2024 staat het koor onder de muzikale leiding van dirigent
     Moritz Benschop

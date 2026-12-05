@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import { getEntry } from "astro:content";
+import zangersData from "../data/zangers.json";
 
 // Load content from CMS
 // Load content from CMS
@@ -41,8 +42,21 @@ const data = (koorData?.data as unknown as KoorData) || {
     body: "",
   },
 };
-// Zie de sectie Onze Zangers hieronder.
-const TOON_ZANGERS = false;
+// Onze zangers: per stemgroep een groepsfoto en de portretten.
+// Een lid zonder foto (photo: null) krijgt zijn initialen in de cirkel.
+const zangers = zangersData as Stemgroep[];
+
+interface Stemgroep {
+  id: string;
+  title: string;
+  groupPhoto: string;
+  members: { name: string; photo: string | null }[];
+}
+
+function initialen(naam: string) {
+  const delen = naam.split(" ").filter((d) => /^[A-Z]/.test(d));
+  return (delen[0]?.[0] ?? "") + (delen.length > 1 ? delen[delen.length - 1][0] : "");
+}
 ---
 
 <BaseLayout
@@ -140,108 +154,94 @@ const TOON_ZANGERS = false;
     </div>
   </Section>
 
-  {/* Onze Zangers staat uit tot de foto's en namen er zijn: er stonden nog
-      plaatshouders live ("Namen eerste tenoren...", grijze vlakken "Foto
-      Wissekerke"). Zet TOON_ZANGERS bovenin op true als ze zijn ingevuld. */}
-  {TOON_ZANGERS && (
-  <Section background="gray" padding="large">
+  <!-- Onze zangers: groepsfoto en portretten per stemgroep (src/data/zangers.json) -->
+  <Section id="zangers" background="gray" padding="large">
     <div class="max-w-6xl mx-auto">
-      <SectionHeader title="Onze Zangers" subtitle="Verdeeld per partij" />
+      <SectionHeader
+        title="Onze zangers"
+        subtitle="Vier stemgroepen, samen het Veerse Scheepstuig"
+      />
 
-      <div class="prose prose-lg max-w-none text-center mb-12">
-        <p class="text-gray-700">
-          Bekijk hieronder onze koorleden, verdeeld over vier stemgroepen. De
-          foto's zijn gemaakt tijdens ons optreden in Wissenkerke.
-        </p>
-      </div>
+      <nav
+        aria-label="Stemgroepen"
+        class="flex flex-wrap justify-center gap-3 mb-16"
+      >
+        {
+          zangers.map((groep) => (
+            <a
+              href={`#${groep.id}`}
+              class="px-5 py-2.5 rounded-full bg-white border border-gray-200 text-gray-800 font-semibold hover:border-primary hover:text-primary transition-colors"
+            >
+              {groep.title}
+              <span class="ml-1 text-gray-400 font-normal">
+                {groep.members.length}
+              </span>
+            </a>
+          ))
+        }
+      </nav>
 
-      <div class="space-y-16">
-        <!-- Tenoren 1 -->
-        <div>
-          <h3
-            class="text-3xl font-bold text-primary-700 mb-6 border-b-2 border-primary-200 pb-2"
-          >
-            Eerste Tenoren
-          </h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div class="bg-white p-4 rounded-xl shadow">
-              <div
-                class="aspect-video bg-gray-200 rounded-lg mb-4 flex items-center justify-center overflow-hidden"
-              >
-                <span class="text-gray-500 text-sm">Foto Wissekerke</span>
+      <div class="space-y-24">
+        {
+          zangers.map((groep) => (
+            <div id={groep.id} class="scroll-mt-32">
+              <div class="flex items-baseline justify-between gap-4 border-b-2 border-primary-200 pb-3 mb-8">
+                <h3 class="text-3xl md:text-4xl font-bold text-primary-700">
+                  {groep.title}
+                </h3>
+                <p class="text-gray-500 whitespace-nowrap">
+                  {groep.members.length} zangers
+                </p>
               </div>
-              <p class="font-bold text-center">Namen eerste tenoren...</p>
-            </div>
-            <!-- Add more cards as needed -->
-          </div>
-        </div>
 
-        <!-- Tenoren 2 -->
-        <div>
-          <h3
-            class="text-3xl font-bold text-primary-700 mb-6 border-b-2 border-primary-200 pb-2"
-          >
-            Tweede Tenoren
-          </h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div class="bg-white p-4 rounded-xl shadow">
-              <div
-                class="aspect-video bg-gray-200 rounded-lg mb-4 flex items-center justify-center overflow-hidden"
-              >
-                <span class="text-gray-500 text-sm">Foto Wissekerke</span>
-              </div>
-              <p class="font-bold text-center">Namen tweede tenoren...</p>
-            </div>
-            <!-- Add more cards as needed -->
-          </div>
-        </div>
+              <figure class="rounded-2xl overflow-hidden shadow-xl mb-12 bg-gray-200">
+                <img
+                  src={groep.groupPhoto}
+                  alt={`De ${groep.title.toLowerCase()} van Het Veerse Scheepstuig`}
+                  class="w-full aspect-[3/2] object-cover object-[50%_60%]"
+                  width="1800"
+                  height="1200"
+                  loading="lazy"
+                />
+              </figure>
 
-        <!-- Baritons -->
-        <div>
-          <h3
-            class="text-3xl font-bold text-primary-700 mb-6 border-b-2 border-primary-200 pb-2"
-          >
-            Baritons
-          </h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div class="bg-white p-4 rounded-xl shadow">
-              <div
-                class="aspect-video bg-gray-200 rounded-lg mb-4 flex items-center justify-center overflow-hidden"
-              >
-                <span class="text-gray-500 text-sm">Foto Wissekerke</span>
-              </div>
-              <p class="font-bold text-center">Namen baritons...</p>
+              <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-10">
+                {groep.members.map((lid) => (
+                  <li class="text-center">
+                    <div class="mx-auto w-32 h-32 md:w-36 md:h-36 rounded-full overflow-hidden ring-4 ring-white shadow-md bg-primary-50">
+                      {lid.photo ? (
+                        <img
+                          src={lid.photo}
+                          alt={lid.name}
+                          class="w-full h-full object-cover scale-[1.04]"
+                          width="400"
+                          height="430"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span
+                          class="w-full h-full flex items-center justify-center text-3xl font-bold text-primary-700"
+                          aria-hidden="true"
+                        >
+                          {initialen(lid.name)}
+                        </span>
+                      )}
+                    </div>
+                    <p class="mt-4 font-semibold text-gray-900 leading-snug">
+                      {lid.name}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <!-- Add more cards as needed -->
-          </div>
-        </div>
-
-        <!-- Bassen -->
-        <div>
-          <h3
-            class="text-3xl font-bold text-primary-700 mb-6 border-b-2 border-primary-200 pb-2"
-          >
-            Bassen
-          </h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div class="bg-white p-4 rounded-xl shadow">
-              <div
-                class="aspect-video bg-gray-200 rounded-lg mb-4 flex items-center justify-center overflow-hidden"
-              >
-                <span class="text-gray-500 text-sm">Foto Wissekerke</span>
-              </div>
-              <p class="font-bold text-center">Namen bassen...</p>
-            </div>
-            <!-- Add more cards as needed -->
-          </div>
-        </div>
+          ))
+        }
       </div>
     </div>
   </Section>
-  )}
 
   <!-- CTA Section -->
-  <Section background="gray" padding="large">
+  <Section padding="large">
     <div class="text-center max-w-3xl mx-auto">
       <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
         Wilt u meer weten?

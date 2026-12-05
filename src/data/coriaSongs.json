@@ -245,6 +245,11 @@
     "file": "036-whisky-johnny.html"
   },
   {
+    "num": 37,
+    "title": "De Hamborger Veermaster",
+    "file": "037-de-hamborger-veermaster.html"
+  },
+  {
     "num": 38,
     "title": "Clublied",
     "file": "038-clublied.html"
@@ -263,6 +268,11 @@
     "num": 41,
     "title": "Wolga",
     "file": "041-wolga.html"
+  },
+  {
+    "num": 43,
+    "title": "Capitano",
+    "file": "043-capitano.html"
   },
   {
     "num": 44,
@@ -438,6 +448,11 @@
     "num": 72,
     "title": "Die Lorelei",
     "file": "072-die-lorelei.html"
+  },
+  {
+    "num": 73,
+    "title": "Het lied van de IJssel",
+    "file": "073-het-lied-van-de-ijssel.html"
   },
   {
     "num": 74,

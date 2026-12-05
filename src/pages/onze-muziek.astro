@@ -2,15 +2,25 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import SectionHeader from "../components/SectionHeader.astro";
+import cdData from "../data/cds.json";
+
+interface Cd {
+    title: string;
+    cover: string;
+    dirigent: string;
+    omschrijving: string | null;
+}
+
+const cds = cdData as Cd[];
 
 const heroImage = "/images/Repertoire_header.png";
 const heroTitle = "Onze muziek";
-const heroSubtitle = "Beluister onze nummers en ontdek onze CD's";
+const heroSubtitle = "De CD's van Het Veerse Scheepstuig";
 ---
 
 <BaseLayout
     title="Onze Muziek - Het Veerse Scheepstuig"
-    description="Beluister de muziek van Shantykoor Het Veerse Scheepstuig. Informatie over onze CD's en geluidsfragmenten."
+    description="De CD's van Shantykoor Het Veerse Scheepstuig: Zo vrij als de wind, 't Zwiepend Want, Alle hens aan dek!, Hoist away! en Zuidwester."
 >
     <!-- Hero Section -->
     <section
@@ -39,24 +49,57 @@ const heroSubtitle = "Beluister onze nummers en ontdek onze CD's";
         </div>
     </section>
 
-    <!-- Muziek / CDs section -->
+    <!-- CD's: hoesjes en gegevens uit src/data/cds.json -->
     <Section id="muziek" padding="large">
-        <div class="max-w-4xl mx-auto">
-            <SectionHeader title="CD's en Nummers" align="center" />
+        <div class="max-w-6xl mx-auto">
+            <SectionHeader
+                title="Onze CD's"
+                subtitle="Door de jaren heen nam het koor vijf CD's op, vol shanties, zeemansliederen en folksongs."
+            />
 
-            <div
-                class="prose prose-lg prose-primary max-w-none text-gray-700 bg-white p-8 md:p-12 rounded-2xl shadow-xl mt-8"
-            >
-                <p>
-                    Hier kunt u binnenkort luisteren naar fragmenten van onze
-                    nummers en informatie vinden over onze uitgebrachte CD's.
+            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mt-4">
+                {
+                    cds.map((cd) => (
+                        <li class="group">
+                            <div class="relative rounded-xl overflow-hidden shadow-xl bg-gray-100 aspect-square transition-transform duration-500 group-hover:-translate-y-1">
+                                <img
+                                    src={cd.cover}
+                                    alt={`CD-hoesje ${cd.title}`}
+                                    class="w-full h-full object-cover"
+                                    width="800"
+                                    height="800"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 mt-5">
+                                {cd.title}
+                            </h3>
+                            <p class="text-gray-600 mt-1">
+                                Onder leiding van {cd.dirigent}
+                            </p>
+                            {cd.omschrijving && (
+                                <p class="text-gray-500 text-sm mt-1">
+                                    {cd.omschrijving}
+                                </p>
+                            )}
+                        </li>
+                    ))
+                }
+            </ul>
+
+            <div class="mt-20 bg-primary-50 border border-primary-100 rounded-2xl p-8 md:p-10 text-center max-w-3xl mx-auto">
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+                    Interesse in een CD?
+                </h3>
+                <p class="text-lg text-gray-700 mb-6">
+                    Neem contact met ons op, of vraag ernaar na een van onze optredens.
                 </p>
-                <p>
-                    <em
-                        >(Deze pagina wordt binnenkort verder uitgebreid met
-                        audiotracks en CD hoesjes)</em
-                    >
-                </p>
+                <a
+                    href="/contact"
+                    class="inline-block bg-primary hover:bg-primary-600 text-white font-bold px-8 py-4 rounded-xl transition-colors"
+                >
+                    Neem contact op
+                </a>
             </div>
         </div>
     </Section>

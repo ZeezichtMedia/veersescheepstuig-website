@@ -1,0 +1,190 @@
+[
+  {
+    "id": "eerste-tenoren",
+    "title": "Eerste tenoren",
+    "groupPhoto": "/images/zangers/groep-eerste-tenoren.webp",
+    "members": [
+      {
+        "name": "Arie van Maestrigt",
+        "photo": "/images/zangers/arie-van-maestrigt.webp"
+      },
+      {
+        "name": "Bert Maessen",
+        "photo": "/images/zangers/bert-maessen.webp"
+      },
+      {
+        "name": "Cees van de Vijver",
+        "photo": "/images/zangers/cees-van-de-vijver.webp"
+      },
+      {
+        "name": "John Scharloo",
+        "photo": "/images/zangers/john-scharloo.webp"
+      },
+      {
+        "name": "Ko Bril",
+        "photo": "/images/zangers/ko-bril.webp"
+      },
+      {
+        "name": "Luc Van Puymbroeck",
+        "photo": "/images/zangers/luc-van-puymbroeck.webp"
+      },
+      {
+        "name": "Merijn Vermast",
+        "photo": "/images/zangers/merijn-vermast.webp"
+      },
+      {
+        "name": "Rudolf Schierbeek",
+        "photo": "/images/zangers/rudolf-schierbeek.webp"
+      },
+      {
+        "name": "Wout van Oers",
+        "photo": "/images/zangers/wout-van-oers.webp"
+      }
+    ]
+  },
+  {
+    "id": "tweede-tenoren",
+    "title": "Tweede tenoren",
+    "groupPhoto": "/images/zangers/groep-tweede-tenoren.webp",
+    "members": [
+      {
+        "name": "Adrie Gideonse",
+        "photo": "/images/zangers/adrie-gideonse.webp"
+      },
+      {
+        "name": "Cees Joosse",
+        "photo": "/images/zangers/cees-joosse.webp"
+      },
+      {
+        "name": "Chris de Groot",
+        "photo": "/images/zangers/chris-de-groot.webp"
+      },
+      {
+        "name": "Henk Vreeke",
+        "photo": "/images/zangers/henk-vreeke.webp"
+      },
+      {
+        "name": "Jaap Gelok",
+        "photo": "/images/zangers/jaap-gelok.webp"
+      },
+      {
+        "name": "Jan Piet Bekker",
+        "photo": "/images/zangers/jan-piet-bekker.webp"
+      },
+      {
+        "name": "Peter Smolders",
+        "photo": "/images/zangers/peter-smolders.webp"
+      },
+      {
+        "name": "Peter-Jan Weeda",
+        "photo": "/images/zangers/peter-jan-weeda.webp"
+      },
+      {
+        "name": "Rob Miezérus",
+        "photo": "/images/zangers/rob-miezerus.webp"
+      },
+      {
+        "name": "Wim Poppe",
+        "photo": "/images/zangers/wim-poppe.webp"
+      }
+    ]
+  },
+  {
+    "id": "baritons",
+    "title": "Baritons",
+    "groupPhoto": "/images/zangers/groep-baritons.webp",
+    "members": [
+      {
+        "name": "Frans van Leeuwen",
+        "photo": "/images/zangers/frans-van-leeuwen.webp"
+      },
+      {
+        "name": "Gerard de Looff",
+        "photo": "/images/zangers/gerard-de-looff.webp"
+      },
+      {
+        "name": "Hans Loeve",
+        "photo": "/images/zangers/hans-loeve.webp"
+      },
+      {
+        "name": "Henk de Jonge",
+        "photo": "/images/zangers/henk-de-jonge.webp"
+      },
+      {
+        "name": "Jaap Vriens",
+        "photo": "/images/zangers/jaap-vriens.webp"
+      },
+      {
+        "name": "Joop van Goudswaard",
+        "photo": "/images/zangers/joop-van-goudswaard.webp"
+      },
+      {
+        "name": "Kees Landegent",
+        "photo": "/images/zangers/kees-landegent.webp"
+      },
+      {
+        "name": "Leo Groenleer",
+        "photo": null
+      },
+      {
+        "name": "Louis Schigt",
+        "photo": null
+      },
+      {
+        "name": "Peter Filius",
+        "photo": null
+      },
+      {
+        "name": "Piet Verhage",
+        "photo": null
+      },
+      {
+        "name": "Piet van der Maas",
+        "photo": null
+      },
+      {
+        "name": "Wim Konings",
+        "photo": "/images/zangers/wim-konings.webp"
+      }
+    ]
+  },
+  {
+    "id": "bassen",
+    "title": "Bassen",
+    "groupPhoto": "/images/zangers/groep-bassen.webp",
+    "members": [
+      {
+        "name": "Henk Koeijvoets",
+        "photo": "/images/zangers/henk-koeijvoets.webp"
+      },
+      {
+        "name": "Joop van der Klooster",
+        "photo": "/images/zangers/joop-van-der-klooster.webp"
+      },
+      {
+        "name": "Kees Bruijnes",
+        "photo": "/images/zangers/kees-bruijnes.webp"
+      },
+      {
+        "name": "Kees den Boer",
+        "photo": "/images/zangers/kees-den-boer.webp"
+      },
+      {
+        "name": "Niek Peters",
+        "photo": "/images/zangers/niek-peters.webp"
+      },
+      {
+        "name": "Rob van Keulen",
+        "photo": "/images/zangers/rob-van-keulen.webp"
+      },
+      {
+        "name": "Sake Kats",
+        "photo": "/images/zangers/sake-kats.webp"
+      },
+      {
+        "name": "Ton Klever",
+        "photo": "/images/zangers/ton-klever.webp"
+      }
+    ]
+  }
+]

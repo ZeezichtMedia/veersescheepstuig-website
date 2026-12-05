@@ -63,7 +63,17 @@
     },
     {
       "label": "Ledenportaal",
-      "link": "/ledenportaal"
+      "link": "/ledenportaal",
+      "submenu": [
+        {
+          "label": "Ledenportaal",
+          "link": "/ledenportaal"
+        },
+        {
+          "label": "Oefenbestanden",
+          "link": "/ledenportaal/oefenen"
+        }
+      ]
     }
   ],
   "ctaText": "Boek ons",
