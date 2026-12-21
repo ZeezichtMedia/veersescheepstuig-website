@@ -29,7 +29,7 @@ members:
     image: "/images/kevin-van-blerkum.webp"
   - name: "Renée van Brakel"
     instrument: "Viool"
-    image: "/images/renee-van-brakel.webp"
+    image: "/images/renee-van-brakel-2026.webp"
 
 rehearsalInfo: |
   Het combo repeteert iedere woensdag mee met het koor. Af en toe worden de puntjes op de i gezet met een extra repetitie.
